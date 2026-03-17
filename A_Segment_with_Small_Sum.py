@@ -1,0 +1,18 @@
+n, s = list(map(int, input().split()))
+arr = list(map(int, input().split()))
+
+left = 0
+curr_sum = 0
+mx = 0
+
+for right in range(n):
+    curr_sum += arr[right]
+    
+    while curr_sum > s:
+        curr_sum -= arr[left]
+        left += 1
+    
+    mx = max(mx, right - left + 1)
+
+print(mx)
+    
